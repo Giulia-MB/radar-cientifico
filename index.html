@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Radar Científico | Agência FAPESP</title>
+
+    <style>
+        :root {
+            --primaria: #164E4A;
+            --secundaria: #318578;
+            --menta: #A7D8C7;
+            --fundo: #F1F7F4;
+            --branco: #FFFFFF;
+            --texto: #243E3A;
+            --cinza: #677D76;
+            --borda: #DCE9E3;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--fundo);
+            color: var(--texto);
+        }
+
+        /* Cabeçalho */
+
+        header {
+            width: 100%;
+            padding: 28px 0 36px;
+            background: var(--primaria);
+            color: var(--branco);
+        }
+
+        .cabecalho-conteudo {
+            width: 100%;
+            padding: 0 40px;
+            text-align: left;
+        }
+
+        .logo {
+            display: block;
+            width: min(100%, 440px);
+            height: auto;
+            margin-bottom: 12px;
+        }
+
+        .subtitulo {
+            max-width: 760px;
+            margin: 0;
+            color: #E0F2EB;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        /* Conteúdo principal */
+
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        main.container {
+            padding: 36px 32px 70px;
+        }
+
+        .secao-titulo {
+            margin: 0 0 30px;
+        }
+
+        .secao-titulo h2 {
+            margin: 0 0 12px;
+            color: var(--primaria);
+            font-size: 34px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .secao-titulo p {
+            margin: 0;
+            color: var(--cinza);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Pesquisa e filtros */
+
+        .filtros {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .filtros input,
+        .filtros select {
+            padding: 16px 18px;
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            color: var(--texto);
+            font: inherit;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .filtros input {
+            flex: 1 1 350px;
+            min-width: 0;
+        }
+
+        .filtros select {
+            flex: 0 1 260px;
+        }
+
+        .filtros input:focus,
+        .filtros select:focus {
+            border-color: var(--secundaria);
+            box-shadow: 0 0 0 3px #A7D8C766;
+        }
+
+        .contador {
+            margin-bottom: 26px;
+            color: var(--cinza);
+            font-size: 15px;
+        }
+
+        /* Organização das notícias */
+
+        .grade {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 30px;
+        }
+
+        .noticia {
+            display: grid;
+            grid-template-columns: 38% minmax(0, 1fr);
+            overflow: hidden;
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 18px;
+            box-shadow: 0 6px 24px #164E4A0A;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .noticia:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px #164E4A18;
+        }
+
+        /* Imagens das notícias */
+
+        .area-imagem {
+            position: relative;
+            width: 100%;
+            min-height: 310px;
+            overflow: hidden;
+            background: #E4F3EC;
+        }
+
+        .imagem-noticia {
+            position: absolute;
+            inset: 0;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Representação visual sem imagem */
+
+        .imagem-alternativa {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            padding: 25px;
+            background: var(--secundaria);
+            color: var(--branco);
+            text-align: center;
+        }
+
+        .icone-categoria {
+            display: grid;
+            place-items: center;
+            width: 90px;
+            height: 90px;
+            border: 1px solid #FFFFFF55;
+            border-radius: 22px;
+            background: #FFFFFF18;
+            font-size: 46px;
+        }
+
+        .nome-categoria {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.5;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Informações das notícias */
+
+        .corpo-noticia {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 30px 34px;
+        }
+
+        .categoria {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 8px 12px;
+            margin-bottom: 18px;
+            background: #E4F3EC;
+            border-radius: 8px;
+            color: var(--primaria);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .noticia h3 {
+            margin: 0 0 18px;
+            color: var(--primaria);
+            font-size: 25px;
+            line-height: 1.35;
+            font-weight: 700;
+        }
+
+        .resumo {
+            flex-grow: 1;
+            margin: 0 0 26px;
+            color: #526A64;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .metadados {
+            padding-top: 18px;
+            border-top: 1px solid var(--borda);
+            color: var(--cinza);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .link-noticia {
+            display: inline-block;
+            align-self: flex-start;
+            margin-top: 16px;
+            color: var(--secundaria);
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .link-noticia:hover {
+            text-decoration: underline;
+        }
+
+        /* Destaque das palavras pesquisadas */
+
+        mark {
+            background: var(--menta);
+            color: #123F3C;
+            border-radius: 3px;
+            padding: 0 2px;
+            font-weight: 700;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        .mensagem {
+            padding: 40px;
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+            color: var(--cinza);
+            text-align: center;
+        }
+
+        /* Rodapé */
+
+        footer {
+            width: 100%;
+            padding: 40px 20px;
+            background: var(--primaria);
+            color: #D7EAE2;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        footer a {
+            color: var(--menta);
+        }
+
+        /* Tablets */
+
+        @media (max-width: 900px) {
+
+            .cabecalho-conteudo {
+                padding: 0 28px;
+            }
+
+            main.container {
+                padding: 34px 24px 65px;
+            }
+
+            .noticia {
+                grid-template-columns: 40% minmax(0, 1fr);
+            }
+
+            .area-imagem {
+                min-height: 290px;
+            }
+
+            .corpo-noticia {
+                padding: 24px;
+            }
+
+            .noticia h3 {
+                font-size: 22px;
+            }
+
+            .resumo {
+                font-size: 15px;
+            }
+        }
+
+        /* Celulares */
+
+        @media (max-width: 650px) {
+
+            header {
+                padding: 24px 0 32px;
+            }
+
+            .cabecalho-conteudo {
+                padding: 0 18px;
+            }
+
+            .logo {
+                width: min(100%, 340px);
+            }
+
+            .subtitulo {
+                font-size: 15px;
+            }
+
+            main.container {
+                padding: 30px 18px 55px;
+            }
+
+            .secao-titulo h2 {
+                font-size: 28px;
+            }
+
+            .filtros select {
+                flex: 1 1 100%;
+            }
+
+            .noticia {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .area-imagem {
+                height: 245px;
+                min-height: 245px;
+            }
+
+            .corpo-noticia {
+                padding: 24px;
+            }
+
+            .noticia h3 {
+                font-size: 23px;
+            }
+
+            .resumo {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="cabecalho-conteudo">
+
+            <img
+                class="logo"
+                src="logo_radar.png"
+                alt="Radar Científico"
+            >
+
+            <p class="subtitulo">
+                Descobertas, pesquisas e inovações que transformam
+                o conhecimento. Acompanhe as notícias científicas
+                da Agência FAPESP em um só lugar.
+            </p>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="secao-titulo">
+            <h2>Últimas notícias</h2>
+
+            <p>
+                Explore os conteúdos coletados da Agência FAPESP.
+            </p>
+        </div>
+
+        <div class="filtros">
+
+            <input
+                type="search"
+                id="busca"
+                placeholder="Buscar notícias por palavras-chave..."
+                aria-label="Buscar notícias"
+            >
+
+            <select
+                id="filtroCategoria"
+                aria-label="Filtrar categoria"
+            >
+                <option value="">Todas as categorias</option>
+            </select>
+
+        </div>
+
+        <div
+            class="contador"
+            id="contador"
+            aria-live="polite"
+        >
+            Carregando notícias...
+        </div>
+
+        <div class="grade" id="conteudo"></div>
+
+    </main>
+
+    <footer>
+
+        <div>Radar Científico · Projeto acadêmico</div>
+
+        <div>
+            Fonte:
+            <a
+                href="https://agencia.fapesp.br/noticias"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Agência FAPESP
+            </a>
+        </div>
+
+        <div>
+            Especialização em Ciência de Dados · IFTM · 2026
+        </div>
+
+    </footer>
+
+    <script>
+        let todasNoticias = [];
+
+        const conteudo = document.getElementById("conteudo");
+        const busca = document.getElementById("busca");
+        const filtroCategoria =
+            document.getElementById("filtroCategoria");
+        const contador = document.getElementById("contador");
+
+        // Cria elementos HTML
+        function criarElemento(tag, classe, texto) {
+
+            const elemento = document.createElement(tag);
+
+            if (classe) {
+                elemento.className = classe;
+            }
+
+            if (texto !== undefined && texto !== null) {
+                elemento.textContent = texto;
+            }
+
+            return elemento;
+        }
+
+        // Destaca a palavra pesquisada no texto
+        function destacarTexto(texto, termo) {
+
+            const fragmento = document.createDocumentFragment();
+
+            const conteudoTexto = String(texto || "");
+            const pesquisa = String(termo || "").trim();
+
+            if (!pesquisa) {
+                fragmento.appendChild(
+                    document.createTextNode(conteudoTexto)
+                );
+
+                return fragmento;
+            }
+
+            const textoMinusculo = conteudoTexto
+                .toLocaleLowerCase("pt-BR");
+
+            const pesquisaMinuscula = pesquisa
+                .toLocaleLowerCase("pt-BR");
+
+            let inicio = 0;
+            let posicao = textoMinusculo.indexOf(
+                pesquisaMinuscula,
+                inicio
+            );
+
+            while (posicao !== -1) {
+
+                // Texto anterior à ocorrência
+                fragmento.appendChild(
+                    document.createTextNode(
+                        conteudoTexto.slice(inicio, posicao)
+                    )
+                );
+
+                // Palavra encontrada
+                const destaque = document.createElement("mark");
+
+                destaque.textContent = conteudoTexto.slice(
+                    posicao,
+                    posicao + pesquisa.length
+                );
+
+                fragmento.appendChild(destaque);
+
+                inicio = posicao + pesquisa.length;
+
+                posicao = textoMinusculo.indexOf(
+                    pesquisaMinuscula,
+                    inicio
+                );
+            }
+
+            // Texto após a última ocorrência
+            fragmento.appendChild(
+                document.createTextNode(
+                    conteudoTexto.slice(inicio)
+                )
+            );
+
+            return fragmento;
+        }
+
+        // Cria textos com destaque quando houver pesquisa
+        function criarTextoDestacado(tag, classe, texto, termo) {
+
+            const elemento = criarElemento(
+                tag,
+                classe
+            );
+
+            elemento.appendChild(
+                destacarTexto(texto, termo)
+            );
+
+            return elemento;
+        }
+
+        // Identifica o símbolo associado à categoria
+        function obterIcone(categoria) {
+
+            const nome = String(categoria || "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .toLowerCase();
+
+            if (nome.includes("agenda")) {
+                return "📅";
+            }
+
+            if (nome.includes("oncologia") ||
+                nome.includes("saude") ||
+                nome.includes("medicina")) {
+                return "🔬";
+            }
+
+            if (nome.includes("mudanca") ||
+                nome.includes("ambiente") ||
+                nome.includes("clima")) {
+                return "🌍";
+            }
+
+            if (nome.includes("politicas publicas")) {
+                return "🏛️";
+            }
+
+            if (nome.includes("oportunidade") ||
+                nome.includes("educacao") ||
+                nome.includes("jovens pesquisadores")) {
+                return "🎓";
+            }
+
+            if (nome.includes("tecnologia") ||
+                nome.includes("inovacao") ||
+                nome.includes("energia")) {
+                return "💡";
+            }
+
+            if (nome.includes("biologia") ||
+                nome.includes("genetica") ||
+                nome.includes("biotecnologia")) {
+                return "🧬";
+            }
+
+            if (nome.includes("astronomia") ||
+                nome.includes("espaco")) {
+                return "🪐";
+            }
+
+            if (nome.includes("paleontologia") ||
+                nome.includes("arqueologia")) {
+                return "🦴";
+            }
+
+            if (nome.includes("historia")) {
+                return "📚";
+            }
+
+            return "🔬";
+        }
+
+        // Representação visual para notícias sem imagem
+        function criarImagemAlternativa(categoria) {
+
+            const alternativa = criarElemento(
+                "div",
+                "imagem-alternativa"
+            );
+
+            const icone = criarElemento(
+                "div",
+                "icone-categoria",
+                obterIcone(categoria)
+            );
+
+            icone.setAttribute("aria-hidden", "true");
+
+            const nome = criarElemento(
+                "div",
+                "nome-categoria",
+                categoria || "Ciência e Pesquisa"
+            );
+
+            alternativa.appendChild(icone);
+            alternativa.appendChild(nome);
+
+            return alternativa;
+        }
+
+        // Cria a área visual da notícia
+        function criarAreaImagem(noticia) {
+
+            const area = criarElemento(
+                "div",
+                "area-imagem"
+            );
+
+            if (noticia.imagem) {
+
+                const imagem = document.createElement("img");
+
+                imagem.className = "imagem-noticia";
+                imagem.alt =
+                    "Imagem da notícia: " + noticia.titulo;
+                imagem.loading = "lazy";
+
+                imagem.onerror = function() {
+
+                    area.replaceChildren(
+                        criarImagemAlternativa(noticia.categoria)
+                    );
+                };
+
+                area.appendChild(imagem);
+                imagem.src = noticia.imagem;
+
+            } else {
+
+                area.appendChild(
+                    criarImagemAlternativa(noticia.categoria)
+                );
+            }
+
+            return area;
+        }
+
+        // Monta o cartão da notícia
+        function criarCartao(noticia, termo) {
+
+            const card = criarElemento(
+                "article",
+                "noticia"
+            );
+
+            card.appendChild(
+                criarAreaImagem(noticia)
+            );
+
+            const corpo = criarElemento(
+                "div",
+                "corpo-noticia"
+            );
+
+            // Categoria com destaque
+            const categoria = criarTextoDestacado(
+                "span",
+                "categoria",
+                noticia.categoria,
+                termo
+            );
+
+            // Título com destaque
+            const titulo = criarTextoDestacado(
+                "h3",
+                "",
+                noticia.titulo,
+                termo
+            );
+
+            // Resumo com destaque
+            const resumo = criarTextoDestacado(
+                "p",
+                "resumo",
+                noticia.resumo,
+                termo
+            );
+
+            const metadados = criarElemento(
+                "div",
+                "metadados",
+                noticia.fonte + " · " + noticia.data
+            );
+
+            const link = criarElemento(
+                "a",
+                "link-noticia",
+                "Ler notícia original ↗"
+            );
+
+            link.href = noticia.link;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            corpo.appendChild(categoria);
+            corpo.appendChild(titulo);
+            corpo.appendChild(resumo);
+            corpo.appendChild(metadados);
+            corpo.appendChild(link);
+
+            card.appendChild(corpo);
+
+            return card;
+        }
+
+        // Pesquisa e filtragem das notícias
+        function filtrarNoticias() {
+
+            const termo = busca.value.trim();
+
+            const termoMinusculo = termo
+                .toLocaleLowerCase("pt-BR");
+
+            const categoriaSelecionada =
+                filtroCategoria.value;
+
+            const filtradas = todasNoticias.filter(noticia => {
+
+                const texto = (
+                    noticia.titulo + " " +
+                    noticia.resumo + " " +
+                    noticia.categoria
+                ).toLocaleLowerCase("pt-BR");
+
+                const correspondeBusca =
+                    texto.includes(termoMinusculo);
+
+                const correspondeCategoria =
+                    !categoriaSelecionada ||
+                    noticia.categoria === categoriaSelecionada;
+
+                return correspondeBusca &&
+                       correspondeCategoria;
+            });
+
+            conteudo.replaceChildren();
+
+            filtradas.forEach(noticia => {
+
+                conteudo.appendChild(
+                    criarCartao(noticia, termo)
+                );
+            });
+
+            contador.textContent =
+                filtradas.length +
+                (filtradas.length === 1
+                    ? " notícia encontrada"
+                    : " notícias encontradas");
+
+            if (filtradas.length === 0) {
+
+                conteudo.appendChild(
+                    criarElemento(
+                        "div",
+                        "mensagem",
+                        "Nenhuma notícia encontrada para os filtros selecionados."
+                    )
+                );
+            }
+        }
+
+        // Carrega os dados das notícias
+        fetch("noticias.json", {cache: "no-store"})
+            .then(resposta => {
+
+                if (!resposta.ok) {
+                    throw new Error(
+                        "Erro ao carregar noticias.json"
+                    );
+                }
+
+                return resposta.json();
+            })
+            .then(dados => {
+
+                todasNoticias = dados;
+
+                // Identifica as categorias disponíveis
+                const categorias = [
+                    ...new Set(
+                        dados
+                            .map(n => n.categoria)
+                            .filter(Boolean)
+                    )
+                ].sort(
+                    (a, b) => a.localeCompare(b, "pt-BR")
+                );
+
+                // Preenche o filtro
+                categorias.forEach(categoria => {
+
+                    const opcao =
+                        document.createElement("option");
+
+                    opcao.value = categoria;
+                    opcao.textContent = categoria;
+
+                    filtroCategoria.appendChild(opcao);
+                });
+
+                filtrarNoticias();
+            })
+            .catch(erro => {
+
+                contador.textContent =
+                    "Não foi possível carregar as notícias.";
+
+                console.error(erro);
+            });
+
+        // Atualiza a pesquisa enquanto o usuário digita
+        busca.addEventListener(
+            "input",
+            filtrarNoticias
+        );
+
+        // Atualiza o filtro de categorias
+        filtroCategoria.addEventListener(
+            "change",
+            filtrarNoticias
+        );
+    </script>
+
+</body>
+</html>
